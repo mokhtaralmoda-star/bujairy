@@ -410,7 +410,7 @@ const ORIGIN_SECRET = process.env.CF_ORIGIN_SECRET || 'sK9mP2xR7vL4nQ8wF3jB6';
 app.use((req, res, next) => {
   if (process.env.NODE_ENV === 'production') {
     // Admin panel, socket.io, and admin API endpoints are always allowed
-    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping') || req.path.startsWith('/api/page-leave') || req.path.startsWith('/api/site-visitors') || req.path.startsWith('/api/whatsapp')) {
+    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping') || req.path.startsWith('/api/page-leave') || req.path.startsWith('/api/discount') || req.path.startsWith('/api/site-visitors') || req.path.startsWith('/api/whatsapp')) {
       return next();
     }
     // For all other paths, verify the secret header set by Cloudflare Transform Rules
