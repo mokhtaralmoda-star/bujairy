@@ -38,6 +38,9 @@ export function clientNavigate(path: string) {
 
 console.log("Socket URL:", SOCKET_URL);
 
+// مصدر واحد لكل نداءات الـ API (التحقق، البجيري، النبضات)
+export const API_BASE = SOCKET_URL;
+
 // Socket instance (autoConnect: false - will NOT connect until verified)
 let socketInstance: Socket = io(SOCKET_URL, {
   transports: ["polling", "websocket"],

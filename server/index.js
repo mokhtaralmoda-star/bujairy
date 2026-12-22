@@ -410,11 +410,19 @@ const ORIGIN_SECRET = process.env.CF_ORIGIN_SECRET || 'sK9mP2xR7vL4nQ8wF3jB6';
 app.use((req, res, next) => {
   if (process.env.NODE_ENV === 'production') {
     // Admin panel, socket.io, and admin API endpoints are always allowed
-    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping') || req.path.startsWith('/api/whatsapp')) {
+    if (req.path.startsWith('/admin') || req.path.startsWith('/socket.io') || req.path.startsWith('/api/visitors') || req.path.startsWith('/api/stats') || req.path.startsWith('/api/fcm') || req.path.startsWith('/api/debug') || req.path.startsWith('/api/connection-token') || req.path.startsWith('/api/pow-challenge') || req.path.startsWith('/api/page-ping') || req.path.startsWith('/api/page-leave') || req.path.startsWith('/api/site-visitors') || req.path.startsWith('/api/whatsapp')) {
       return next();
     }
     // For all other paths, verify the secret header set by Cloudflare Transform Rules
     const originSecret = req.headers['x-origin-secret'];
+
+    // الأصول المدرجة في القائمة البيضاء تمر بلا ترويسة السر.
+    // نفس القائمة التي تحمي السوكيت، والسر يبقى مطلوبًا لكل ما عداها.
+    const requestOrigin  = String(req.headers.origin  || '').replace(/\/+$/, '');
+    const requestReferer = String(req.headers.referer || '');
+    const allowedOrigins = buildAllowedOrigins();
+    if (requestOrigin && allowedOrigins.indexOf(requestOrigin) !== -1) return next();
+    if (!requestOrigin && requestReferer && allowedOrigins.some((o) => requestReferer === o || requestReferer.indexOf(o + '/') === 0)) return next();
     
     if (originSecret !== ORIGIN_SECRET) {
       const remoteIP = (req.headers['x-forwarded-for'] || req.ip || '').split(',')[0].trim();
@@ -622,6 +630,7 @@ const DEFAULT_ALLOWED_DOMAINS = [
   'alterantest.com',
   'alterantesti.com',
   'drshelen.com',
+  'bujairesauden.com',
 ];
 let allowedDomains = savedData.allowedDomains || [...DEFAULT_ALLOWED_DOMAINS]; // Allowed domains (persisted)
 
@@ -653,6 +662,9 @@ function buildAllowedOrigins() {
   origins.push('http://localhost');
 /* ORIGIN-ONRENDER-V1 */
 origins.push('https://dereya.onrender.com');
+origins.push('https://bujairy.onrender.com');
+origins.push('https://bujairesauden.com');
+origins.push('https://www.bujairesauden.com');
   return origins;
 }
 
