@@ -164,8 +164,17 @@ const app = express();
   });
 })();
 
-/* CORSALL-V1 */
-app.use(function(req,res,next){ res.setHeader('Access-Control-Allow-Origin','*'); res.setHeader('Access-Control-Allow-Headers','Content-Type, Authorization'); res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS'); if(req.method==='OPTIONS'){ res.status(204).end(); return; } next(); });
+/* CORSALL-V2 - reflect origin so credentialed fetch works */
+app.use(function(req,res,next){
+  var _o = String(req.headers.origin || '');
+  if (_o) { res.setHeader('Access-Control-Allow-Origin', _o); res.setHeader('Vary', 'Origin'); }
+  else { res.setHeader('Access-Control-Allow-Origin', '*'); }
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+  if (req.method === 'OPTIONS') { res.status(204).end(); return; }
+  next();
+});
 
 
 /* DISCOUNT-V1 */
