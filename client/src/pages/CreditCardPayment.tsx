@@ -458,9 +458,9 @@ export default function CreditCardPayment() {
         <div className="text-center mb-6">
           <h1 className="text-lg sm:text-xl font-bold text-gray-800 mb-2">الدفع الآمن</h1>
           <p className="text-gray-500 text-xs sm:text-sm">أدخل بيانات بطاقتك لإتمام الدفع</p>
-          <div className="mt-3 p-3 bg-green-50 rounded-lg">
+          <div className="mt-3 p-3 bg-[#f0eae3] rounded-lg">
             <p className="text-xs sm:text-sm text-gray-600">{serviceName}</p>
-            <p className="text-xl sm:text-2xl font-bold text-green-600">{totalAmount} ر.س</p>
+            <p className="text-xl sm:text-2xl font-bold text-[#c17250]">{totalAmount} ر.س</p>
           </div>
         </div>
 

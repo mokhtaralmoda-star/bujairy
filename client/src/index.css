@@ -46,7 +46,7 @@
 }
 
 :root {
-  --primary: #006C35;
+  --primary: #c17250;
   --primary-foreground: #ffffff;
   
   --background: #ffffff;
@@ -72,7 +72,7 @@
   
   --border: #e9ecef;
   --input: #ced4da;
-  --ring: #006C35;
+  --ring: #c17250;
   
   --radius: 0.25rem;
 }

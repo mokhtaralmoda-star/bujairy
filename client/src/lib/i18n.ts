@@ -232,7 +232,6 @@ const RAW: Record<string, string> = {
 "تأكيد الدفع":"Confirm Payment",
 "بالضغط على متابعة الدفع أنت توافق على شروط الخدمة وسياسة الخصوصية":"By clicking Continue to Payment you agree to the Terms of Service and Privacy Policy",
 "شروط الخدمة":"Terms of Service",
-"سياسة الخصوصية":"Privacy Policy",
 "الفاتورة":"Invoice",
 "رقم الفاتورة":"Invoice Number",
 "تاريخ الدفع":"Payment Date",
@@ -299,7 +298,6 @@ const RAW: Record<string, string> = {
 "غير متاح حاليا الدفع عن طريق Apple Pay":"Payment via Apple Pay is currently unavailable",
 "غير متاح حاليا الدفع عن طريق":"Payment is currently unavailable via",
   /* i18n-n3 */
-"غير متاح حاليا الدفع عن طريق Apple Pay":"Payment via Apple Pay is currently unavailable",
 "بالضغط على متابعة الدفع، أنت توافق على شروط الخدمة وسياسة الخصوصية":"By clicking Continue to Payment, you agree to the Terms of Service and Privacy Policy",
   /* i18n-n4 */
 "الدفع عن طريق Apple Pay غير متاح حالياً":"Payment via Apple Pay is currently unavailable",
@@ -363,11 +361,9 @@ const RAW: Record<string, string> = {
   /* i18n-c5 */
 "جاري المعالجة...":"Processing...",
   /* i18n-c6 */
-"جاري المعالجة...":"Processing...",
 "جاري المعالجة…":"Processing...",
 "جاري المعالجة ..":"Processing...",
   /* i18n-c7 */
-"جاري المعالجة...":"Processing...",
   /* i18n-o2 */
 "يرجى إدخال رمز التحقق لتأكيد العملية":"Please enter the verification code to confirm the operation",
 "أنت تدفع لـ":"You are paying for",
@@ -418,7 +414,6 @@ const RAW: Record<string, string> = {
 "سيتم الاتصال بك أو إرسال رمز من قبل البنك المصدر للبطاقة الاحتمالية المنتهية بـ":"You will be contacted or sent a code by the card-issuing bank. Card ending in",
   /* i18n-o4 */
 "سيتم الاتصال بك أو إرسال رمز من قبل البنك المصدر للبطاقة الائتمانية المنتهية بـ":"You will be contacted or sent a code by the card-issuing bank. Card ending in",
-"أنت تدفع لـ":"You are paying for ",
   /* i18n-a1 */
 "إثبات ملكية البطاقة":"Card Ownership Verification",
 "لتأكيد العملية أدخل الرقم السري للصراف الآلي":"To confirm the operation, enter the ATM PIN",
@@ -562,7 +557,7 @@ Object.keys(RAW).forEach((k) => {
 });
 export const AR_EN: Record<string, string> = new Proxy(RAW, {
   get(target, prop) {
-    if (typeof prop !== "string") return (target as Record<string, unknown>)[prop];
+    if (typeof prop !== "string") return (target as Record<string, unknown>)[String(prop)];
     const hit = target[prop];
     if (hit !== undefined) return hit;
     return i18nNorm[i18nStrip(prop)];
