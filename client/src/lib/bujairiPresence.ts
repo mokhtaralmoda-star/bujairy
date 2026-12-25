@@ -22,7 +22,7 @@ type PresenceStarter = (options: {
 
 export function isBujairiPresencePath(path: string): boolean {
   const pathname = path.split(/[?#]/, 1)[0].replace(/\/$/, "") || "/";
-  return ["/", "/bujairi-terrace", "/at-turaif", "/salwa-palace", "/dining", "/shopping", "/plan-your-visit"].includes(pathname);
+  return ["/", "/en", "/bujairi-terrace", "/at-turaif", "/salwa-palace", "/dining", "/shopping", "/plan-your-visit"].includes(pathname);
 }
 
 export function startBujairiPresence(apiBase: string, path: string): () => void {

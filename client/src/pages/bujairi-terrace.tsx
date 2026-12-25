@@ -1,7 +1,11 @@
-﻿import { resolveBujairiIframePath } from "../lib/bujairiPresence";
+import { resolveBujairiIframePath } from "../lib/bujairiPresence";
 
 export default function Page() {
-  const lang = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "ar";
+  const pathname = window.location.pathname.replace(/\/$/, "");
+  const lang =
+    pathname === "/en" || new URLSearchParams(window.location.search).get("lang") === "en"
+      ? "en"
+      : "ar";
   const fallback = "/bujairi/" + lang + "/index.html";
   return (
     <iframe

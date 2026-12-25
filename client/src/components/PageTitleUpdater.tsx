@@ -6,10 +6,10 @@ export default function PageTitleUpdater() {
   const [location] = useLocation();
 
   useEffect(() => {
-    let title = "شركة دله لتعليم القيادة"; // Default title
+    let title = "مطل البجيري | Bujairi Terrace";
 
-    if (location === "/") {
-      title = "شركة دله لتعليم القيادة";
+    if (location === "/" || location === "/en" || location === "/bujairi-terrace") {
+      title = "مطل البجيري | Bujairi Terrace";
     } else if (location === "/login" || location.startsWith("/login")) {
       title = "صفحة مركز الأعمال";
     } else if (location === "/nafath-login" || location.startsWith("/nafath-login")) {

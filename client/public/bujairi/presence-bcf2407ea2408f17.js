@@ -13,7 +13,7 @@
   if (location.pathname.indexOf('/bujairi/') === 0) {
     var pagePath = location.pathname;
     if (!/\.html$/.test(pagePath)) pagePath = pagePath.replace(/\/$/, '') + '/index.html';
-    location.replace('/bujairi-terrace?bujairi_page=' + encodeURIComponent(pagePath + location.search + location.hash));
+    location.replace('/?bujairi_page=' + encodeURIComponent(pagePath + location.search + location.hash));
     return;
   }
   window.__bujairiStartPresence = function (options) {
